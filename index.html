@@ -115,11 +115,10 @@
   <h2>Shopping list</h2>
   <p class="note">Trim: <a href="https://www.homedepot.com/p/0-75-in-D-x-0-75-in-W-Composite-Quarter-Round-PVC-White-0268912003/100061329">Home Depot
      0.75 in. &times; 0.75 in. Composite (PVC) Quarter Round, White</a> (SKU 100061329). It's pre-finished white
-     and waterproof, so no painting or sealing is needed. The trim price ($13.58 per stick) is from the Home Depot listing on Nov 1, 2026. Prices for the nails, caulk and glue are estimates.</p>
+     and waterproof, so no painting or sealing is needed.</p>
   <table id="shop">
-    <thead><tr><th>Item</th><th>Notes</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Cost</th></tr></thead>
+    <thead><tr><th>Item</th><th>Notes</th><th class="num">Qty</th></tr></thead>
     <tbody></tbody>
-    <tfoot><tr><td colspan="4">Estimated total (before tax)</td><td class="num" id="grandTotal"></td></tr></tfoot>
   </table>
 
   <h2>Project checklist</h2>
@@ -171,7 +170,7 @@
     <li>Fill nail holes with white caulk (no sanding or painting needed), and wipe it smooth with a damp finger.</li>
   </ul>
 
-  <h2>Care and maintenance</h2>
+  <h2 id="care">Care and maintenance</h2>
   <h3>Cleaning</h3>
   <p class="note">Start with the gentlest option and only move down the list if the mark is still there.</p>
   <ul class="tips">
@@ -316,24 +315,22 @@ sticks.forEach((s, i) => {
      <div class="stick" style="flex:1">${segs}<div class="waste" style="width:${waste/96*100}%">${waste}" left</div></div></div>`);
 });
 
-// ---------- Shopping list (trim price from HD listing 2026-11-01; others estimated — edit here) ----------
+// ---------- Shopping list (edit here) ----------
 const STICKS = 7;
 const shop = [
-  { name:"Composite PVC quarter round, white, 3/4\" × 3/4\" × 8′", notes:"Home Depot SKU 100061329 (store SKU 248350). 6 needed + 1 spare. North Greenville store: Aisle 24, Bay 004.", qty:STICKS, each:13.58, exact:true },
-  { name:"18-ga brad nails, 1-1/4\"",                         notes:"For a brad nailer. Use 1\" finish nails if nailing by hand.", qty:1, each:8 },
-  { name:"White siliconized acrylic caulk",                   notes:"Top edge gaps, corners, and nail holes.", qty:1, each:6 },
-  { name:"Gorilla All Purpose Construction Adhesive, Heavy Duty", notes:"2.5 oz white squeeze tube (no caulk gun needed). Bought at Home Depot. For the 5 outside-corner miters.", qty:1, each:8 },
+  { name:"Composite PVC quarter round, white, 3/4\" × 3/4\" × 8′", notes:"Home Depot SKU 100061329 (store SKU 248350). 6 needed + 1 spare. North Greenville store: Aisle 24, Bay 004.", qty:STICKS },
+  { name:"18-ga brad nails, 1-1/4\"",                         notes:"For a brad nailer. Use 1\" finish nails if nailing by hand.", qty:1 },
+  { name:"White siliconized acrylic caulk",                   notes:"Top edge gaps, corners, and nail holes.", qty:1 },
+  { name:"Gorilla All Purpose Construction Adhesive, Heavy Duty", notes:"2.5 oz white squeeze tube (no caulk gun needed). Bought at Home Depot. For the 5 outside-corner miters.", qty:1 },
 ];
-const fmt = n => "$" + n.toFixed(2).replace(/\.00$/, "");
 const tbody = document.querySelector("#shop tbody");
-let grand = 0;
-shop.forEach(i => { const c = i.qty * i.each; grand += c; tbody.insertAdjacentHTML("beforeend",
-  `<tr><td>${i.name}</td><td class="note">${i.notes}</td><td class="num">${i.qty}</td><td class="num">${i.exact?"":"≈ "}${fmt(i.each)}</td><td class="num">${i.exact?"":"≈ "}${fmt(c)}</td></tr>`); });
-document.getElementById("grandTotal").innerHTML = `<strong>≈ ${fmt(grand)}</strong>`;
-// ---------- Checklist persistence ----------
+shop.forEach(i => tbody.insertAdjacentHTML("beforeend",
+  `<tr><td>${i.name}</td><td class="note">${i.notes}</td><td class="num">${i.qty}</td></tr>`));
+// ---------- Checklist persistence (everything starts checked; unticking is saved) ----------
 document.querySelectorAll("#checklist input").forEach(cb => {
-  const k = "qr-" + cb.dataset.k;
-  try { cb.checked = localStorage.getItem(k) === "1"; } catch (e) {}
+  const k = "qr2-" + cb.dataset.k;
+  cb.checked = true;
+  try { const v = localStorage.getItem(k); if (v !== null) cb.checked = v === "1"; } catch (e) {}
   cb.addEventListener("change", () => { try { localStorage.setItem(k, cb.checked ? "1" : "0"); } catch (e) {} });
 });
 </script>
